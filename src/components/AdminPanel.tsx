@@ -8,6 +8,17 @@ import { Property, SiteContent } from "@/types";
 
 type SaveState = "idle" | "saved";
 
+type DraftProperty = Omit<Property, "price" | "beds" | "baths" | "sqft"> & {
+  price: string;
+  beds: string;
+  baths: string;
+  sqft: string;
+};
+
+type DraftSiteContent = Omit<SiteContent, "properties"> & {
+  properties: DraftProperty[];
+};
+
 export function AdminPanel() {
   const { content, mounted, saveContent, resetContent } = useSiteContent();
 
@@ -33,7 +44,7 @@ function AdminEditor({
   saveContent: (content: SiteContent) => void;
   resetContent: () => void;
 }) {
-  const [draft, setDraft] = useState<SiteContent>(() => ({
+  const [draft, setDraft] = useState<DraftSiteContent>(() => ({
     ...initialContent,
     properties: initialContent.properties.map((property) => ({
       ...property,
@@ -50,7 +61,7 @@ function AdminEditor({
     setSaveState("idle");
   };
 
-  const updateProperty = (id: string, key: keyof Property, value: string) => {
+  const updateProperty = (id: string, key: keyof DraftProperty, value: string) => {
     setDraft((current) => ({
       ...current,
       properties: current.properties.map((property) => {
@@ -81,7 +92,7 @@ function AdminEditor({
   };
 
   const handleReset = () => {
-    const resetDraft: SiteContent = {
+    const resetDraft: DraftSiteContent = {
       ...DEFAULT_SITE_CONTENT,
       properties: DEFAULT_SITE_CONTENT.properties.map((property) => ({
         ...property,
