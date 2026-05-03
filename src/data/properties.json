@@ -1,0 +1,57 @@
+[
+  {
+    "id": "1",
+    "title": "Skyline Luxury Penthouse",
+    "location": "Worli, Mumbai",
+    "price": 125000000,
+    "image": "/images/city_apartment.png",
+    "description": "A stunning high-rise luxury penthouse with panoramic views of the Arabian Sea. Features a private infinity pool, Italian marble flooring, and state-of-the-art automation.",
+    "beds": 4,
+    "baths": 5,
+    "sqft": 4500
+  },
+  {
+    "id": "2",
+    "title": "Zen Garden Villa",
+    "location": "Whitefield, Bangalore",
+    "price": 45000000,
+    "image": "/images/modern_villa.png",
+    "description": "Modern minimalist villa surrounded by lush greenery. Features an open-concept living space, sustainable solar power, and a private landscaped zen garden.",
+    "beds": 3,
+    "baths": 4,
+    "sqft": 3200
+  },
+  {
+    "id": "3",
+    "title": "Heritage Row House",
+    "location": "South Delhi, Delhi",
+    "price": 85000000,
+    "image": "/images/suburban_home.png",
+    "description": "An elegant modern row house in the heart of the capital. Combines traditional architecture with contemporary interiors and premium wooden finishes.",
+    "beds": 4,
+    "baths": 4,
+    "sqft": 3800
+  },
+  {
+    "id": "4",
+    "title": "Eco-Friendly Estate",
+    "location": "Koregaon Park, Pune",
+    "price": 32000000,
+    "image": "/images/mountain_cabin.png",
+    "description": "Unique eco-friendly luxury estate featuring reclaimed wood aesthetics, floor-to-ceiling glass, and smart energy management systems.",
+    "beds": 3,
+    "baths": 3,
+    "sqft": 2800
+  },
+  {
+    "id": "5",
+    "title": "Seaside Modern Retreat",
+    "location": "Juhu, Mumbai",
+    "price": 185000000,
+    "image": "/images/beachfront_property.png",
+    "description": "Ultra-modern beachfront retreat with private beach access. Features a massive wrap-around deck, designer furniture, and breathtaking sunset views.",
+    "beds": 5,
+    "baths": 6,
+    "sqft": 5500
+  }
+]
