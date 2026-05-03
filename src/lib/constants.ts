@@ -2,6 +2,7 @@ export const STORAGE_KEYS = {
   THEME_MODE: "app-theme-mode",
   CUSTOM_THEME: "app-custom-theme-config",
   RECENTLY_VIEWED: "recently-viewed-properties",
+  SITE_CONTENT: "next-estates-site-content",
 };
 
 export const DEFAULT_CUSTOM_THEME = {

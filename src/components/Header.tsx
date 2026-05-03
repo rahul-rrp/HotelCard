@@ -8,7 +8,15 @@ export function Header() {
         <Link href="/" className="text-2xl font-bold text-text-primary tracking-tight">
           <span className="text-accent">Next</span>Estates
         </Link>
-        <ThemeBuilder />
+        <div className="flex items-center gap-3">
+          <Link
+            href="/admin"
+            className="inline-flex items-center justify-center h-10 px-4 rounded-full bg-card-bg border border-border text-sm font-bold text-text-primary shadow-sm transition-all hover:border-accent hover:shadow-md"
+          >
+            Admin
+          </Link>
+          <ThemeBuilder />
+        </div>
       </div>
     </header>
   );

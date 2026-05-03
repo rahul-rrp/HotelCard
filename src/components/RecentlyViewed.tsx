@@ -5,9 +5,10 @@ import Image from "next/image";
 import { useRecentlyViewed } from "@/hooks/useRecentlyViewed";
 import { Skeleton } from "./ui/Skeleton";
 import { formatCurrency } from "@/lib/utils";
+import { Property } from "@/types";
 
-export function RecentlyViewed() {
-  const { recentProps, loading, clearHistory } = useRecentlyViewed();
+export function RecentlyViewed({ properties }: { properties?: Property[] }) {
+  const { recentProps, loading, clearHistory } = useRecentlyViewed(properties);
 
   return (
     <aside data-sidebar className="w-full hidden lg:block sticky top-28">

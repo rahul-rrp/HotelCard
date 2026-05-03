@@ -9,3 +9,9 @@ export interface Property {
   baths: number;
   sqft: number;
 }
+
+export interface SiteContent {
+  heroTitle: string;
+  heroSubtitle: string;
+  properties: Property[];
+}
