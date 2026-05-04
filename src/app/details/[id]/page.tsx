@@ -44,7 +44,7 @@ export default async function PropertyDetails({
     notFound();
   }
 
-  return <PropertyDetailsContent initialProperty={property} />;
+  return <PropertyDetailsContent property={property} />;
 }
 
 export function generateStaticParams() {

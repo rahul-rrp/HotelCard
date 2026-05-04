@@ -1,19 +1,10 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo } from "react";
-import { useSiteContent } from "@/hooks/useSiteContent";
 import { formatCurrency, formatNumber } from "@/lib/utils";
 import { Property } from "@/types";
 import { ViewTracker } from "@/app/details/[id]/ViewTracker";
 
-export function PropertyDetailsContent({ initialProperty }: { initialProperty: Property }) {
-  const { content } = useSiteContent();
-  const property = useMemo(
-    () => content.properties.find((item) => item.id === initialProperty.id) ?? initialProperty,
-    [content.properties, initialProperty],
-  );
+export function PropertyDetailsContent({ property }: { property: Property }) {
   const formattedPrice = formatCurrency(property.price);
 
   return (
