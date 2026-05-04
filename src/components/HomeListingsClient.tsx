@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 import { PropertyCard } from "@/components/PropertyCard";
 import { RecentlyViewed } from "@/components/RecentlyViewed";
+import { useSiteContent } from "@/hooks/useSiteContent";
 import { formatCurrency, formatNumber } from "@/lib/utils";
-import { Property } from "@/types";
+import { Property, SiteContent } from "@/types";
 
 type FilterState = {
   minPrice: string;
@@ -21,13 +22,22 @@ const emptyFilters: FilterState = {
 };
 
 interface HomeListingsClientProps {
-  properties: Property[];
-  priceHint: string;
-  sqftHint: string;
+  defaultContent: SiteContent;
 }
 
-export function HomeListingsClient({ properties, priceHint, sqftHint }: HomeListingsClientProps) {
+export function HomeListingsClient({ defaultContent }: HomeListingsClientProps) {
+  const { content, mounted } = useSiteContent();
+  const siteContent = mounted ? content : defaultContent;
   const [filters, setFilters] = useState<FilterState>(emptyFilters);
+
+  const prices = siteContent.properties.map((property) => property.price);
+  const sqftValues = siteContent.properties.map((property) => property.sqft);
+  const priceHint = prices.length
+    ? `${formatCurrency(Math.min(...prices))} - ${formatCurrency(Math.max(...prices))}`
+    : "No prices";
+  const sqftHint = sqftValues.length
+    ? `${formatNumber(Math.min(...sqftValues))} - ${formatNumber(Math.max(...sqftValues))} sqft`
+    : "No sizes";
 
   const filteredProperties = useMemo(() => {
     const minPrice = parseFilter(filters.minPrice);
@@ -35,14 +45,14 @@ export function HomeListingsClient({ properties, priceHint, sqftHint }: HomeList
     const minSqft = parseFilter(filters.minSqft);
     const maxSqft = parseFilter(filters.maxSqft);
 
-    return properties.filter((property) => {
+    return siteContent.properties.filter((property) => {
       if (minPrice !== null && property.price < minPrice) return false;
       if (maxPrice !== null && property.price > maxPrice) return false;
       if (minSqft !== null && property.sqft < minSqft) return false;
       if (maxSqft !== null && property.sqft > maxSqft) return false;
       return true;
     });
-  }, [filters, properties]);
+  }, [filters, siteContent.properties]);
 
   const updateFilter = (key: keyof FilterState, value: string) => {
     setFilters((current) => ({ ...current, [key]: value }));
@@ -50,6 +60,15 @@ export function HomeListingsClient({ properties, priceHint, sqftHint }: HomeList
 
   return (
     <>
+      <div className="text-center mb-12 md:mb-16 max-w-4xl mx-auto">
+        <h1 className="text-5xl md:text-8xl font-black text-text-primary m-0 mb-6 tracking-tight leading-[0.95] bg-clip-text text-transparent bg-gradient-to-b from-text-primary to-text-secondary/60">
+          {siteContent.heroTitle}
+        </h1>
+        <p className="text-xl md:text-2xl text-text-secondary m-0 font-medium tracking-tight">
+          {siteContent.heroSubtitle}
+        </p>
+      </div>
+
       <div className="mb-10 bg-card-bg backdrop-blur-sm border border-border/40 rounded-3xl p-5 md:p-6">
         <div className="flex flex-col lg:flex-row lg:items-end gap-5">
           <div className="flex-1">
@@ -92,7 +111,7 @@ export function HomeListingsClient({ properties, priceHint, sqftHint }: HomeList
           )}
         </div>
 
-        <RecentlyViewed properties={properties} />
+        <RecentlyViewed properties={siteContent.properties} />
       </div>
     </>
   );

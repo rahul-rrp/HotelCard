@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import { PropertyDetailsContent } from "@/components/PropertyDetailsContent";
 
+export const dynamic = "force-static";
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const resolvedParams = await params;
   const property = (propertiesData as Property[]).find(p => p.id === resolvedParams.id);

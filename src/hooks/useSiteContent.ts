@@ -10,21 +10,17 @@ export function useSiteContent() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const stored = localStorage.getItem(STORAGE_KEYS.SITE_CONTENT);
+    const stored = localStorage.getItem(STORAGE_KEYS.SITE_CONTENT);
 
-      if (stored) {
-        try {
-          setContent(normalizeSiteContent(JSON.parse(stored)));
-        } catch {
-          setContent(DEFAULT_SITE_CONTENT);
-        }
+    if (stored) {
+      try {
+        setContent(normalizeSiteContent(JSON.parse(stored)));
+      } catch {
+        setContent(DEFAULT_SITE_CONTENT);
       }
+    }
 
-      setMounted(true);
-    }, 0);
-
-    return () => window.clearTimeout(timer);
+    setMounted(true);
   }, []);
 
   const saveContent = useCallback((nextContent: SiteContent) => {

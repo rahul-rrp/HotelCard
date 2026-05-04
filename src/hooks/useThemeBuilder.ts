@@ -7,23 +7,19 @@ export function useThemeBuilder() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const savedMode = localStorage.getItem(STORAGE_KEYS.THEME_MODE);
-      if (savedMode === "light" || savedMode === "dark" || savedMode === "custom") {
-        setMode(savedMode);
-      }
+    const savedMode = localStorage.getItem(STORAGE_KEYS.THEME_MODE);
+    if (savedMode === "light" || savedMode === "dark" || savedMode === "custom") {
+      setMode(savedMode);
+    }
 
-      const savedTheme = localStorage.getItem(STORAGE_KEYS.CUSTOM_THEME);
-      if (savedTheme) {
-        try {
-          setCustomTheme(JSON.parse(savedTheme));
-        } catch {}
-      }
+    const savedTheme = localStorage.getItem(STORAGE_KEYS.CUSTOM_THEME);
+    if (savedTheme) {
+      try {
+        setCustomTheme(JSON.parse(savedTheme));
+      } catch {}
+    }
 
-      setMounted(true);
-    }, 0);
-
-    return () => window.clearTimeout(timer);
+    setMounted(true);
   }, []);
 
   const updateMode = (newMode: "light" | "dark" | "custom") => {

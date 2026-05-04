@@ -4,11 +4,14 @@ export function ThemeScript() {
   const script = `
     (function() {
       try {
-        var theme = localStorage.getItem('${STORAGE_KEYS.THEME_MODE}') || 'light';
+        var theme = localStorage.getItem('${STORAGE_KEYS.THEME_MODE}');
         var customThemeStr = localStorage.getItem('${STORAGE_KEYS.CUSTOM_THEME}');
         var customTheme = customThemeStr ? JSON.parse(customThemeStr) : ${JSON.stringify(DEFAULT_CUSTOM_THEME)};
-        
-        document.documentElement.setAttribute('data-theme', theme);
+
+        if (theme === 'dark' || theme === 'custom') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+
         if (theme === 'custom') {
           document.documentElement.style.setProperty('--bg-primary', customTheme.bgPrimary);
           document.documentElement.style.setProperty('--text-primary', customTheme.textPrimary);
